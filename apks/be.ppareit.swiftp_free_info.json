@@ -1,0 +1,6 @@
+{
+    "apk_name": "be.ppareit.swiftp_free",
+    "mains": {
+        "be.ppareit.swiftp_free.gui.ServerPreferenceActivity": "be.ppareit.swiftp_free.gui.ServerPreferenceActivity"
+    }
+}

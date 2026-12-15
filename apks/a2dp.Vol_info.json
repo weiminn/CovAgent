@@ -1,0 +1,6 @@
+{
+    "apk_name": "a2dp.Vol",
+    "mains": {
+        "a2dp.Vol.main": "a2dp.Vol.main"
+    }
+}

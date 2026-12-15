@@ -1,0 +1,6 @@
+{
+    "apk_name": "org.wikipedia_2.7.50447_apkmirror.com",
+    "mains": {
+        "org.wikipedia.main.MainActivity": "org.wikipedia.onboarding.InitialOnboardingActivity"
+    }
+}

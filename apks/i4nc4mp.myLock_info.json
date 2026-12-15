@@ -1,0 +1,6 @@
+{
+    "apk_name": "i4nc4mp.myLock",
+    "mains": {
+        "i4nc4mp.myLock.MainPreferenceActivity": "i4nc4mp.myLock.MainPreferenceActivity"
+    }
+}

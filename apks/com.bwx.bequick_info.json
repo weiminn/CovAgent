@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.bwx.bequick",
+    "mains": {
+        "com.bwx.bequick.ShowSettingsActivity": "com.bwx.bequick.MainSettingsActivity"
+    }
+}

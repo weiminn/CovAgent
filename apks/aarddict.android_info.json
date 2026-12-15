@@ -1,0 +1,6 @@
+{
+    "apk_name": "aarddict.android",
+    "mains": {
+        "aarddict.android.LookupActivity": "aarddict.android.DictionariesActivity"
+    }
+}

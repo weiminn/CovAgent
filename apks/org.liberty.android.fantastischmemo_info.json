@@ -1,0 +1,6 @@
+{
+    "apk_name": "org.liberty.android.fantastischmemo",
+    "mains": {
+        "org.liberty.android.fantastischmemo.MainTabs": "org.liberty.android.fantastischmemo.MainTabs"
+    }
+}

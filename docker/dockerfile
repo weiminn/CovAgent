@@ -1,0 +1,103 @@
+FROM ubuntu:24.04
+
+# Prevent interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Base deps
+RUN apt-get -y update && \
+    apt-get install -y build-essential cmake ninja-build curl unzip zip wget git nano pkg-config locales imagemagick imagemagick-doc python3 bsdmainutils && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Headless Android-emulator runtime libs (verified missing via `ldd` on the
+# bundled qemu-system-x86_64) + pip/venv for the in-container validation deps.
+RUN apt-get -y update && \
+    apt-get install -y \
+        libnss3 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
+        libxcb-render-util0 libxcb-xkb1 libxkbcommon0 libxkbcommon-x11-0 \
+        libpulse0 libgl1 libtcmalloc-minimal4 \
+        python3-pip python3-venv && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# SDKMAN (Java/Gradle)
+RUN curl -s "https://get.sdkman.io" | bash
+SHELL ["/bin/bash", "-c"]
+ENV BASH_ENV="/root/.sdkman/bin/sdkman-init.sh"
+
+RUN source /root/.sdkman/bin/sdkman-init.sh && \
+    sdk install java 17.0.9-oracle && \
+    sdk install gradle 7.6.2
+
+# Android SDK (cmdline-tools)
+RUN wget https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip && \
+    mkdir -p /android-sdk && \
+    unzip -q commandlinetools-linux-13114758_latest.zip -d /android-sdk && \
+    rm -f commandlinetools-linux-13114758_latest.zip && \
+    mkdir -p /android-sdk/cmdline-tools/latest && \
+    mv /android-sdk/cmdline-tools/* /android-sdk/cmdline-tools/latest 2>/dev/null || true
+
+# Android env
+ENV ANDROID_HOME=/android-sdk
+ENV ANDROID_SDK_ROOT=${ANDROID_HOME}
+ENV JAVA_HOME=/root/.sdkman/candidates/java/current
+ENV GRADLE_HOME=/root/.sdkman/candidates/gradle/current
+ENV PATH="${PATH}:${JAVA_HOME}/bin:${GRADLE_HOME}/bin:${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools"
+
+RUN yes | sdkmanager --licenses
+RUN sdkmanager "platform-tools" "platforms;android-28" "build-tools;30.0.1" \
+               "cmake;3.18.1" "ndk;25.2.9519653" "emulator" "system-images;android-28;google_apis;x86"
+
+ENV ANDROID_NDK_HOME=${ANDROID_HOME}/ndk/25.2.9519653
+ENV NDK_ROOT=$ANDROID_NDK_HOME
+ENV PATH="${PATH}:$ANDROID_HOME/emulator/:${ANDROID_SDK_ROOT}/cmake/3.18.1/bin:$ANDROID_SDK_ROOT/build-tools/30.0.1"
+
+# Non-login `docker exec` shells don't source .bashrc, so make the emulator's
+# bundled Qt / android-emu shared libs resolvable for headless launches.
+ENV LD_LIBRARY_PATH="/android-sdk/emulator/lib64:/android-sdk/emulator/lib64/qt/lib"
+
+# Remember Environment variables for when container runs
+# Not really important for the commands above when building image
+RUN echo 'source "$HOME/.sdkman/bin/sdkman-init.sh"' >> $HOME/.bashrc && \
+    echo 'export ANDROID_HOME=/android-sdk' >> $HOME/.bashrc && \
+    echo 'export ANDROID_SDK_ROOT=/android-sdk' >> $HOME/.bashrc && \
+    echo 'export ANDROID_NDK_HOME=/android-sdk/ndk/25.2.9519653' >> $HOME/.bashrc && \
+    echo 'export NDK_ROOT=$ANDROID_NDK_HOME' >> $HOME/.bashrc && \
+    echo 'export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator/:$ANDROID_SDK_ROOT/cmake/3.18.1/bin:$ANDROID_SDK_ROOT/build-tools/30.0.1' >> $HOME/.bashrc
+
+RUN avdmanager create avd --force --name Pixel_2_1 --package 'system-images;android-28;google_apis;x86' --sdcard 1024M --device '9'
+
+# it takes over 5 minutes just to clone!
+# just clone once on host and share directory with container LMAO
+# RUN git clone https://<token>@github.com/weiminn/cov-breaker 
+# RUN apt update -y && apt install -y python3-pip python3-venv
+# RUN cd cov-breaker && python3 -m venv venv && \
+#     source venv/bin/activate && pip3 install -r config/requirements.txt
+# takes around 40 seconds to install requirements
+
+# call `id -u` on host to get user id and set it here
+ARG USER_ID=1014
+ARG GROUP_ID=1014
+# Host /dev/kvm is owned by group `kvm` (gid 108). Create that group inside the
+# image and add hostuser to it so the emulator can open /dev/kvm when the
+# container is run with `--device /dev/kvm --group-add 108`.
+ARG KVM_GID=108
+RUN groupadd -g ${GROUP_ID} hostuser 2>/dev/null || true \
+    && useradd -M -d /root -u ${USER_ID} -g ${GROUP_ID} -s /bin/bash hostuser \
+    && (groupadd -g ${KVM_GID} kvm 2>/dev/null || groupmod -g ${KVM_GID} kvm 2>/dev/null || true) \
+    && usermod -aG kvm hostuser \
+    && mkdir -p /home/hostuser \
+    && chown -R ${USER_ID}:${GROUP_ID} /root /android-sdk /home/hostuser
+
+USER hostuser
+
+# Validation deps live in a venv at a fixed image path (NOT the bind-mounted
+# repo, which is overlaid at runtime). Pinned to match the pushed frida-server
+# binary (bins/frida-server-16.7.3-android-x86) and the host requirements.
+RUN python3 -m venv /home/hostuser/venv && \
+    /home/hostuser/venv/bin/pip install --no-cache-dir \
+        frida==16.7.3 uiautomator2==3.3.3 adbutils==2.9.3
+
+WORKDIR /
+
+CMD ["/bin/bash"]

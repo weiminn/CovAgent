@@ -1,0 +1,6 @@
+{
+    "apk_name": "es.senselesssolutions.gpl.weightchart",
+    "mains": {
+        "es.senselesssolutions.gpl.weightchart.ChartActivity": "es.senselesssolutions.gpl.weightchart.ChartActivity"
+    }
+}

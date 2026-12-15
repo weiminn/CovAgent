@@ -1,0 +1,6 @@
+{
+    "apk_name": "de.homac.Mirrored",
+    "mains": {
+        "de.homac.Mirrored.ArticlesList": "de.homac.Mirrored.ArticlesList"
+    }
+}

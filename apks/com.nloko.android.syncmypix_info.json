@@ -1,0 +1,9 @@
+{
+    "apk_name": "com.nloko.android.syncmypix",
+    "aliases": {
+        "com.nloko.android.syncmypix.GlobalConfig": "com.nloko.android.syncmypix.MainActivity"
+    },
+    "mains": {
+        "com.nloko.android.syncmypix.MainActivity": "com.nloko.android.syncmypix.MainActivity"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "apk_name": "de.freewarepoint.whohasmystuff",
+    "mains": {
+        "de.freewarepoint.whohasmystuff.ListLentObjects": "de.freewarepoint.whohasmystuff.ListLentObjects"
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "apk_name": "Local_News_Breaking_Latest_2.10.7_APKPure",
+    "mains": {
+        "com.novanews.android.localnews.ui.splash.SplashActivity": "com.novanews.android.localnews.ui.splash.NewGuideLocationActivity"
+    }
+}

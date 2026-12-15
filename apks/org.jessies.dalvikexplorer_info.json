@@ -1,0 +1,6 @@
+{
+    "apk_name": "org.jessies.dalvikexplorer",
+    "mains": {
+        "org.jessies.dalvikexplorer.DalvikExplorerActivity": "org.jessies.dalvikexplorer.DalvikExplorerActivity"
+    }
+}

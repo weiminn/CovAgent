@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.fsck.k9_6.707_apkmirror.com",
+    "mains": {
+        "com.fsck.k9.activity.MessageList": "com.fsck.k9.ui.onboarding.OnboardingActivity"
+    }
+}

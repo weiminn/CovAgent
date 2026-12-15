@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.teleca.jamendo",
+    "mains": {
+        "com.teleca.jamendo.activity.SplashscreenActivity": "com.teleca.jamendo.activity.SplashscreenActivity"
+    }
+}

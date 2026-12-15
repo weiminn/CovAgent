@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.evancharlton.mileage",
+    "mains": {
+        "com.evancharlton.mileage.Mileage": "com.evancharlton.mileage.Mileage"
+    }
+}

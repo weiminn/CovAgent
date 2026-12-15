@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.eleybourn.bookcatalogue",
+    "mains": {
+        "com.eleybourn.bookcatalogue.BookCatalogue": "com.eleybourn.bookcatalogue.BookCatalogue"
+    }
+}

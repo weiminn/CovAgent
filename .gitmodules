@@ -1,0 +1,6 @@
+[submodule "AndroidAppExplorationBaselines"]
+	path = AndroidAppExplorationBaselines
+	url = https://github.com/weiminn/AndroidAppExplorationBaselines
+[submodule "ICCBot"]
+	path = ICCBot
+	url = https://github.com/weiminn/ICCBot

@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Secrets: copy config/claude_api_key.py.template to this path
+config/claude_api_key.py
+
+# APKs and decompiled Smali are downloaded/generated locally (see README);
+# only the small per-app metadata JSONs are versioned.
+apks/*
+!apks/*_info.json
+
+# Generated agent logs and instrumentation scripts
+logs/

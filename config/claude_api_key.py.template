@@ -1,0 +1,13 @@
+#  copy this file to your own claude_api_key.py file and insert your own API keys below
+
+ANTHROPIC_API_KEY = [
+    'sk-your-apk-key',
+    ]
+
+OPENROUTER_API_KEY = [
+    'sk-your-apk-key',
+]
+
+GEMINI_API_KEY = [
+    'sk-your-apk-key',
+]

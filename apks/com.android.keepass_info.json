@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.android.keepass",
+    "mains": {
+        "com.android.keepass.KeePass": "com.keepassdroid.fileselect.FileSelectActivity"
+    }
+}

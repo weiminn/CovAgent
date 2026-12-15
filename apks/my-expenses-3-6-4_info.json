@@ -1,0 +1,10 @@
+{
+    "apk_name": "my-expenses-3-6-4",
+    "mains": {
+        "org.totschnig.myexpenses.activity.SplashActivity": "org.totschnig.myexpenses.activity.OnboardingActivity",
+        "org.totschnig.myexpenses.activity.ExpenseEdit": "",
+        "org.totschnig.myexpenses.activity.ManageTemplates": "org.totschnig.myexpenses.activity.ManageTemplates",
+        "org.totschnig.myexpenses.activity.ContribInfoDialogActivity": "org.totschnig.myexpenses.activity.ContribInfoDialogActivity",
+        "org.totschnig.myexpenses.activity.SimpleToastActivity": ""
+    }
+}

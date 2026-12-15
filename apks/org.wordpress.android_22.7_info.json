@@ -1,0 +1,12 @@
+{
+    "apk_name": "org.wordpress.android_22.7",
+    "aliases": {
+        "org.wordpress.android.WebLinksDeepLinkingIntentReceiverActivity": "org.wordpress.android.ui.deeplinks.DeepLinkingIntentReceiverActivity",
+        "org.wordpress.android.URISchemeDeepLinkingIntentReceiverActivity": "org.wordpress.android.ui.deeplinks.DeepLinkingIntentReceiverActivity",
+        "org.wordpress.android.WPComPostReaderActivity": "org.wordpress.android.ui.reader.ReaderPostPagerActivity"
+    },
+    "mains": {
+        "org.wordpress.android.ui.WPLaunchActivity": "org.wordpress.android.ui.accounts.LoginActivity",
+        "org.wordpress.android.ui.prefs.notifications.NotificationsSettingsActivity": ""
+    }
+}

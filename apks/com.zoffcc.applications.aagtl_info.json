@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.zoffcc.applications.aagtl",
+    "mains": {
+        "com.zoffcc.applications.aagtl.aagtl": "com.zoffcc.applications.aagtl.aagtl"
+    }
+}

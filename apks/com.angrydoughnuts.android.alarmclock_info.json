@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.angrydoughnuts.android.alarmclock",
+    "mains": {
+        "com.angrydoughnuts.android.alarmclock.ActivityAlarmClock": "com.angrydoughnuts.android.alarmclock.ActivityAlarmClock"
+    }
+}

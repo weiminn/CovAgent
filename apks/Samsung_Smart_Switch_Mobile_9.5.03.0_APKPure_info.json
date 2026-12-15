@@ -1,0 +1,10 @@
+{
+    "apk_name": "Samsung_Smart_Switch_Mobile_9.5.03.0_APKPure",
+    "aliases": {
+        "com.sec.android.easyMover.mobile.OOBEActivity": "com.sec.android.easyMover.ui.OOBEActivity"
+    },
+    "mains": {
+        "com.sec.android.easyMover.DistributionActivity": "com.sec.android.easyMover.ui.SplashActivity",
+        "com.sec.android.easyMover.DistributionNoIconActivity": ""
+    }
+}

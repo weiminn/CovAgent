@@ -1,0 +1,9 @@
+{
+    "apk_name": "pluto-tv-5-21-1",
+    "aliases": {
+        "tv.pluto.android.EntryPoint": "tv.pluto.android.ui.MainActivity"
+    },
+    "mains": {
+        "tv.pluto.android.ui.MainActivity": "tv.pluto.android.ui.MainActivity"
+    }
+}

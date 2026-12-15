@@ -1,0 +1,10 @@
+{
+    "apk_name": "com.google.android.photostream",
+    "aliases": {
+        "com.google.android.photostream.WallpaperActivity": "com.google.android.photostream.LoginActivity",
+        "com.google.android.photostream.CreateShortcutActivity": "com.google.android.photostream.LoginActivity"
+    },
+    "mains": {
+        "com.google.android.photostream.LoginActivity": "com.google.android.photostream.LoginActivity"
+    }
+}

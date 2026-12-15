@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.addi",
+    "mains": {
+        "com.addi.Addi": "com.addi.Addi"
+    }
+}

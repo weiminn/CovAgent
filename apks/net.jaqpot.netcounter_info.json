@@ -1,0 +1,6 @@
+{
+    "apk_name": "net.jaqpot.netcounter",
+    "mains": {
+        "net.jaqpot.netcounter.activity.NetCounterActivity": "net.jaqpot.netcounter.activity.NetCounterActivity"
+    }
+}

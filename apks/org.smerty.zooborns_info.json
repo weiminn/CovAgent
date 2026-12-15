@@ -1,0 +1,6 @@
+{
+    "apk_name": "org.smerty.zooborns",
+    "mains": {
+        "org.smerty.zooborns.ZooBorns": "org.smerty.zooborns.ZooBorns"
+    }
+}

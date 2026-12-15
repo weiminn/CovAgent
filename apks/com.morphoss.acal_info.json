@@ -1,0 +1,8 @@
+{
+    "apk_name": "com.morphoss.acal",
+    "mains": {
+        "com.morphoss.acal.aCal": "com.morphoss.acal.activity.ShowUpgradeChanges",
+        "com.morphoss.acal.aCalTasks": "com.morphoss.acal.activity.TodoListView",
+        "com.morphoss.acal.aCalNotes": "com.morphoss.acal.activity.JournalListView"
+    }
+}

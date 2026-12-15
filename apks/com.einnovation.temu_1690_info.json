@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.einnovation.temu_1690",
+    "mains": {
+        "com.baogong.splash.activity.MainFrameActivity": "com.baogong.home.activity.HomeActivity"
+    }
+}

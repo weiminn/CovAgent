@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.loblaw.pchealth_43686_play.google.com",
+    "mains": {
+        "com.loblaw.pchealth.main.MainActivity": "com.loblaw.pchealth.main.MainActivity"
+    }
+}

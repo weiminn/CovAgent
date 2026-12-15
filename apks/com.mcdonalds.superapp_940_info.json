@@ -1,0 +1,6 @@
+{
+    "apk_name": "com.mcdonalds.superapp_940",
+    "mains": {
+        "com.mcdonalds.mcdcoreapp.common.activity.SplashActivity": "com.mcdonalds.homedashboard.activity.HomeDashboardActivity"
+    }
+}

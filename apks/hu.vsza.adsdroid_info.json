@@ -1,0 +1,6 @@
+{
+    "apk_name": "hu.vsza.adsdroid",
+    "mains": {
+        "hu.vsza.adsdroid.SearchPanel": "hu.vsza.adsdroid.SearchPanel"
+    }
+}

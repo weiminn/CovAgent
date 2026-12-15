@@ -1,0 +1,9 @@
+{
+    "apk_name": "com.pinterest_10.44.0_apkmirror.com",
+    "aliases": {
+        "com.pinterest.activity.PinterestActivity": "com.pinterest.activity.PinterestActivity"
+    },
+    "mains": {
+        "com.pinterest.activity.PinterestActivity": "com.pinterest.identity.UnauthActivity"
+    }
+}
