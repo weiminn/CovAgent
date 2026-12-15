@@ -1,8 +1,12 @@
-# CovAgent
+# CovAgent: Overcoming the 30% Curse of Mobile Application Coverage with Agentic AI and Dynamic Instrumentation
 
-Replication package for **CovAgent: Overcoming the 30% Curse of Mobile Application Coverage with Agentic AI and Dynamic Instrumentation**.
+[![arXiv](https://img.shields.io/badge/arXiv-2601.21253-B31B1B?logo=arxiv)](https://arxiv.org/abs/2601.21253)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-📄 Paper: <https://arxiv.org/abs/2601.21253>. If you use CovAgent in your research, please cite our paper:
+<!-- 📄 Paper: <https://arxiv.org/abs/2601.21253>.  -->
+
+If you use CovAgent in your research, please cite our paper:
 
 ```bibtex
 @misc{minn2026covagent,
